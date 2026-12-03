@@ -26,9 +26,9 @@ OLD = """    order = None
         except Exception as e:
             if attempt == 1 and tick > 0 and \"-4014\" in str(e):
                 limit_px = await adjust_price(limit_px - tick if side == \"BUY\" else limit_px + tick, symbol)
-                logger.info(f\"\U0001f4cf tick retry {symbol} | trigger={trigger:.8g} limit={limit_px:.8g}\")
+                logger.info(f\"📏 tick retry {symbol} | trigger={trigger:.8g} limit={limit_px:.8g}\")
                 continue
-            logger.warning(f\"\u26a0\ufe0f profit stop not placed {symbol} | old stop left live | {e}\")
+            logger.warning(f\"⚠️ profit stop not placed {symbol} | old stop left live | {e}\")
             return None
 """
 
@@ -77,9 +77,9 @@ NEW = """    order = None
         except Exception as e:
             if attempt < 4 and \"-4014\" in str(e) and lim_d > tick_d:
                 lim_d = (lim_d - tick_d) if side == \"BUY\" else (lim_d + tick_d)
-                logger.info(f\"\U0001f4cf tick retry {symbol} | trigger={trig_s} limit={format(lim_d, 'f')}\")
+                logger.info(f\"📏 tick retry {symbol} | trigger={trig_s} limit={format(lim_d, 'f')}\")
                 continue
-            logger.warning(f\"\u26a0\ufe0f profit stop not placed {symbol} | old stop left live | {e}\")
+            logger.warning(f\"⚠️ profit stop not placed {symbol} | old stop left live | {e}\")
             return None
 """
 
@@ -87,7 +87,7 @@ NEW = """    order = None
 def fail(msg):
     shutil.copy2(BACKUP, TARGET)
     print(msg)
-    print(f"restored from {BACKUP} \u2014 bot file was not changed")
+    print(f"restored from {BACKUP} — bot file was not changed")
 
 
 def main():
